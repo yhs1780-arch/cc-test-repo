@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="유튜브·인스타그램·X의 롱폼/숏폼 콘텐츠 트랜드를 조회수·좋아요·댓글·급등률 기준으로 한눈에 확인하는 실시간 트랜드 조회 플랫폼입니다." />
+  <title>트랜드스코프 — 실시간 트랜드 조회 플랫폼</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">📈</span>
+        <div>
+          <h1>트랜드스코프</h1>
+          <p>유튜브 · 인스타그램 · X 트랜드를 한 화면에서</p>
+        </div>
+      </div>
+      <span class="live-badge"><span class="live-dot" aria-hidden="true"></span> 실시간 집계</span>
+    </header>
+
+    <!-- 요약 통계 -->
+    <section class="stats" aria-label="트랜드 요약">
+      <div class="stat-card">
+        <span class="label">추적 중인 콘텐츠</span>
+        <span class="value" id="stat-total">–</span>
+        <span class="sub">개 항목</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">급등 콘텐츠</span>
+        <span class="value" id="stat-surge">–</span>
+        <span class="sub">급등률 300%+</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">누적 조회수</span>
+        <span class="value" id="stat-views">–</span>
+        <span class="sub">전체 합계</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">가장 뜨거운 카테고리</span>
+        <span class="value" id="stat-cat">–</span>
+        <span class="sub" id="stat-cat-sub">&nbsp;</span>
+      </div>
+    </section>
+
+    <!-- 필터 -->
+    <section class="filters" aria-label="트랜드 필터">
+      <div class="search-row">
+        <span class="icon" aria-hidden="true">🔍</span>
+        <input type="search" id="search" placeholder="제목·채널·카테고리 검색" aria-label="트랜드 검색" />
+      </div>
+
+      <div class="chip-group" id="platform-filter" role="group" aria-label="플랫폼 선택">
+        <span class="group-label">플랫폼</span>
+      </div>
+
+      <div class="chip-group" id="format-filter" role="group" aria-label="콘텐츠 형식 선택">
+        <span class="group-label">형식</span>
+      </div>
+
+      <div class="sort-row">
+        <label for="sort">정렬</label>
+        <select id="sort" aria-label="정렬 기준">
+          <option value="spike">조회수 급등순</option>
+          <option value="views">조회수순</option>
+          <option value="likes">좋아요순</option>
+          <option value="comments">댓글순</option>
+          <option value="recent">최신순</option>
+        </select>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- 트랜드 리스트 -->
+    <main>
+      <ol class="trend-list" id="trend-list" aria-label="트랜드 순위"></ol>
+      <div class="state" id="empty-state" hidden>
+        <div class="big" aria-hidden="true">🫥</div>
+        <p>조건에 맞는 트랜드가 없어요. 필터를 조정해 보세요.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>트랜드스코프 · 데모 데이터 기반 프로토타입</p>
+      <p>실제 서비스 연동 시 각 플랫폼 공식 API를 서버에서 호출합니다. API 키는 서버 환경변수로만 관리하며 저장소에 저장하지 않습니다.</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
