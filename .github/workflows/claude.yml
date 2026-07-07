@@ -38,7 +38,7 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           if printf '%s' "$ISSUE_BODY" | grep -q "우선순위: low"; then
-            echo "id=claude-haiku-4-5-20251001" >> "$GITHUB_OUTPUT"
+            echo "id=claude-haiku-4-5" >> "$GITHUB_OUTPUT"
           elif printf '%s' "$ISSUE_BODY" | grep -q "우선순위: high"; then
             echo "id=claude-opus-4-8" >> "$GITHUB_OUTPUT"
           else
